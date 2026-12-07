@@ -37,3 +37,24 @@ def run_python_file(working_directory: str, file_path: str, args:list[str] | Non
 
     except Exception as error:
         return f'Error: {error}'
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Runs a python file in the working directory, given that it is a valid python file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to run the python script from, relative to the working directory (default is the working directory itself)"
+                },
+                "args": {
+                    "type": "array[strings]",
+                    "description": "A list of arguments passed to the python file in th form of a list of strings"
+                }
+            }
+        }
+    }
+}
